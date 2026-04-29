@@ -64,13 +64,8 @@ app.get('/check/:barcode', async (req, res) => {
   }
 });
 
-// 3. Ouvindo em '0.0.0.0' para o celular conseguir conectar
-app.listen(3000, '0.0.0.0', () => {
-  console.log('🚀 Backend ON e aberto para a rede na porta 3000');
-}).on('error', (err) => {
-  if (err.code === 'EADDRINUSE') {
-    console.log('❌ ERRO: A porta 3000 já está ocupada!');
-  } else {
-    console.log('🔥 Erro ao ligar o servidor:', err);
-  }
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 Backend rodando na porta ${PORT}`);
 });
